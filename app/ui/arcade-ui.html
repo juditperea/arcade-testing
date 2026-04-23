@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Arcade Slot</title>
+  <link rel="stylesheet" href="arcade-ui.css">
+</head>
+<body>
+
+  <div class="slot" id="slotId">
+    <div class="result" id="resultId"></div>
+
+    <img id="slotImageId" class="slot-img" alt="Slot machine">
+
+    <div class="reels">
+      <div class="reel">
+        <div class="reel-track" id="track1"></div>
+      </div>
+      <div class="reel">
+        <div class="reel-track" id="track2"></div>
+      </div>
+      <div class="reel">
+        <div class="reel-track" id="track3"></div>
+      </div>
+    </div>
+
+    <button class="spinButton" id="spinButtonId" onclick="startGame()">
+      SPIN
+    </button>
+    
+  <div class="credits" id="creditsId"></div>
+
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
