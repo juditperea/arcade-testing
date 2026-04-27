@@ -15,7 +15,7 @@ const STATES = {
   RESULT: 'RESULT'
 }
 
-const SYMBOLS = [cherry, orange, dice, seven, q, bell]
+const SYMBOLS = [cherry, orange, dice, seven, q, bell];
 
 const MESSAGES = {
   lose,
@@ -23,21 +23,25 @@ const MESSAGES = {
   jackpot
 }
 
-const creditsBox = document.getElementById('creditsId')
-const resultBox = document.getElementById('resultId')
-const spinButton = document.getElementById('spinButtonId')
-const slotImg = document.getElementById('slotImageId')
+const creditsBox = document.getElementById('creditsId');
+const resultBox = document.getElementById('resultId');
+const spinButton = document.getElementById('spinButtonId');
+const slotImg = document.getElementById('slotImageId');
 
-const track1 = document.getElementById('track1')
-const track2 = document.getElementById('track2')
-const track3 = document.getElementById('track3')
+const track1 = document.getElementById('track1');
+const track2 = document.getElementById('track2');
+const track3 = document.getElementById('track3');
 
-const reelTracks = [track1, track2, track3]
+const reelTracks = [track1, track2, track3];
 
-const SYMBOL_HEIGHT = 80
+const SYMBOL_HEIGHT = 80;
+const RESULT_MESSAGE_DELAY = 300;
 
-let gameState = STATES.IDLE
-let creditsLeft = 20
+const GAME_STATE = {
+  gameState: STATES.IDLE,
+  creditsLeft: 20
+};
+
 let resultTimeout = null
 
 function createReelContent(track) {
@@ -59,7 +63,7 @@ function createReelContent(track) {
 }
 
 function showCredits() {
-  creditsBox.innerHTML =  creditsLeft + ' CREDITS LEFT';
+  creditsBox.innerHTML = GAME_STATE.creditsLeft + ' CREDITS LEFT';
 }
 
 function getRandomSymbol() {
@@ -111,10 +115,10 @@ function evaluateResult(centerRow) {
   const [a, b, c] = centerRow;
 
   if (a === b && b === c) {
-    creditsLeft += 5;
+    GAME_STATE.creditsLeft += 5;
     showResultImage(MESSAGES.jackpot);
   } else if (a === b || b === c || a === c) {
-    creditsLeft += 2;
+    GAME_STATE.creditsLeft += 2;
     showResultImage(MESSAGES.win);
   } else {
     showResultImage(MESSAGES.lose);
@@ -133,15 +137,15 @@ function stopReel(track, finalSymbol, delay) {
 }
 
 async function startGame() {
-  if (gameState === STATES.SPINNING) return;
+  if (GAME_STATE.gameState === STATES.SPINNING) return;
 
-  if (creditsLeft <= 0) {
+  if (GAME_STATE.creditsLeft <= 0) {
     creditsBox.innerHTML = 'NO CREDITS LEFT';
     return;
   }
 
-  gameState = STATES.SPINNING;
-  creditsLeft--;
+  GAME_STATE.gameState = STATES.SPINNING;
+  GAME_STATE.creditsLeft--;
   showCredits();
 
   resultBox.classList.remove('show');
@@ -162,14 +166,13 @@ async function startGame() {
     });
   });
 
-const final1 = getRandomSymbol();
-const final2 = getRandomSymbol();
-const final3 = getRandomSymbol();
+  const final1 = getRandomSymbol();
+  const final2 = getRandomSymbol();
+  const final3 = getRandomSymbol();
 
-const center1Promise = stopReel(track1, final1, 1200);
-const center2Promise = stopReel(track2, final2, 1700);
-const center3Promise = stopReel(track3, final3, 2200);
-
+  const center1Promise = stopReel(track1, final1, 2200);
+  const center2Promise = stopReel(track2, final2, 2400);
+  const center3Promise = stopReel(track3, final3, 2600);
 
   const centerRow = await Promise.all([
     center1Promise,
@@ -177,10 +180,12 @@ const center3Promise = stopReel(track3, final3, 2200);
     center3Promise
   ]);
 
-  evaluateResult(centerRow);
+  setTimeout(() => {
+    evaluateResult(centerRow);
 
-  gameState = STATES.RESULT;
-  spinButton.disabled = false;
+    GAME_STATE.gameState = STATES.RESULT;
+    spinButton.disabled = false;
+  }, RESULT_MESSAGE_DELAY);
 }
 
 window.onload = () => {
@@ -192,3 +197,20 @@ window.onload = () => {
 };
 
 window.startGame = startGame;
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    STATES,
+    SYMBOLS,
+    MESSAGES,
+    GAME_STATE,
+    createReelContent,
+    showCredits,
+    getRandomSymbol,
+    fillFinalReel,
+    showResultImage,
+    evaluateResult,
+    stopReel,
+    startGame
+  };
+}
