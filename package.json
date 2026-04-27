@@ -2,7 +2,7 @@
   "name": "arcade-slot",
   "version": "1.0.0",
   "description": "Slot machine app with Jest tests",
-  "main": "app/ui/main.js",
+  "main": "ui/main.js",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",

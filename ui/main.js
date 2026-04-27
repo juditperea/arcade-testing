@@ -1,13 +1,15 @@
-const cherry = '../app/assets/cherry.png';
-const dice = '../app/assets/dice.png';
-const orange = '../assets/orange.png';
-const seven = '../assets/seven.png';
-const q = '../assets/q.png';
-const bell = '../assets/bell.png';
-const lose = '../assets/lose.png';
-const win = '../assets/win.png';
-const jackpot = '../assets/jackpot.png';
-const slotMachine = '../assets/slot.png';
+const ASSET_PATH = 'assets/';
+
+const cherry = ASSET_PATH + 'cherry.png';
+const dice = ASSET_PATH + 'dice.png';
+const orange = ASSET_PATH + 'orange.png';
+const seven = ASSET_PATH + 'seven.png';
+const q = ASSET_PATH + 'q.png';
+const bell = ASSET_PATH + 'bell.png';
+const lose = ASSET_PATH + 'lose.png';
+const win = ASSET_PATH + 'win.png';
+const jackpot = ASSET_PATH + 'jackpot.png';
+const slotMachine = ASSET_PATH + 'slot.png';
 
 const STATES = {
   IDLE: 'IDLE',
@@ -40,7 +42,7 @@ const RESULT_MESSAGE_DELAY = 300;
 const GAME_STATE = {
   gameState: STATES.IDLE,
   creditsLeft: 20
-};
+}
 
 let resultTimeout = null
 
@@ -170,9 +172,9 @@ async function startGame() {
   const final2 = getRandomSymbol();
   const final3 = getRandomSymbol();
 
-  const center1Promise = stopReel(track1, final1, 2200);
-  const center2Promise = stopReel(track2, final2, 2400);
-  const center3Promise = stopReel(track3, final3, 2600);
+  const center1Promise = stopReel(track1, final1, 1400);
+  const center2Promise = stopReel(track2, final2, 1600);
+  const center3Promise = stopReel(track3, final3, 1800);
 
   const centerRow = await Promise.all([
     center1Promise,
@@ -194,7 +196,7 @@ window.onload = () => {
   createReelContent(track1);
   createReelContent(track2);
   createReelContent(track3);
-};
+}
 
 window.startGame = startGame;
 
@@ -212,5 +214,5 @@ if (typeof module !== 'undefined') {
     evaluateResult,
     stopReel,
     startGame
-  };
+  }
 }
