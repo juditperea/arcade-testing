@@ -25,9 +25,7 @@ body {
   position: relative;
   z-index: 1;
   filter:
-    drop-shadow(0 0 10px #eac6e3)
-    drop-shadow(0 0 20px #f80fc9)
-    drop-shadow(0 0 40px #ff00cc);
+    drop-shadow(0 0 10px #eac6e3) drop-shadow(0 0 20px #f80fc9) drop-shadow(0 0 40px #ff00cc);
 }
 
 .reels {
@@ -82,9 +80,7 @@ body {
   opacity: 0;
   transition: opacity 0.25s ease;
   filter:
-    drop-shadow(0 0 10px #ff3bd8)
-    drop-shadow(0 0 5px #ffb2f0)
-    drop-shadow(0 0 10px #fc3bd5);
+    drop-shadow(0 0 10px #ff3bd8) drop-shadow(0 0 5px #ffb2f0) drop-shadow(0 0 10px #fc3bd5);
 }
 
 .result.show {
@@ -109,8 +105,7 @@ body {
   border: 0;
   border-radius: 50px;
   cursor: pointer;
-
-  background: linear-gradient(to bottom, #ff77cf, #ff1493);
+  background: #ff1493;
   color: white;
   font-weight: bold;
   font-size: 14px;
@@ -143,16 +138,16 @@ body {
   left: 20%;
   transform: translateY(-50%);
   z-index: 5;
- font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
   background: rgba(255, 255, 255, 0.9);
   color: black;
   padding: 14px 18px;
   border-radius: 10px;
-  border:3px solid #ff3bd8;
+  border: 3px solid #ff3bd8;
   font-weight: bold;
   font-size: 16px;
   width: 25%;
   height: 2%;
   text-align: center;
-  padding:10px;
+  padding: 10px;
 }

@@ -1,5 +1,5 @@
-const cherry = '../assets/cherry.png';
-const dice = '../assets/dice.png';
+const cherry = '../app/assets/cherry.png';
+const dice = '../app/assets/dice.png';
 const orange = '../assets/orange.png';
 const seven = '../assets/seven.png';
 const q = '../assets/q.png';
